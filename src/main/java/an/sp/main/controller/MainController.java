@@ -7,8 +7,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import an.sp.main.entities.StudentEntities;
+import an.sp.main.entities.RecruiterEntities;
 import an.sp.main.entities.Users;
+import an.sp.main.services.StudentService;
 import an.sp.main.services.UsersService;
+import an.sp.main.services.RecruiterService;
 import jakarta.servlet.http.HttpSession;
 
 @Controller
@@ -16,6 +20,12 @@ public class MainController {
 
     @Autowired
     private UsersService usersService;
+   
+    @Autowired
+	private StudentService studentService;
+    
+    @Autowired
+    private RecruiterService recruiterService;
 
     // Load the home page 
     @GetMapping("/")
@@ -60,18 +70,29 @@ public class MainController {
 
                 switch (loggedUser.getRole().toUpperCase()) {
                     case "STUDENT":
+                    	
+                    	StudentEntities  studentProfile  = studentService.getStudentByEmail(loggedUser.getEmail());
+                    	
                         model.addAttribute("student", loggedUser);
+                        model.addAttribute("student1", studentProfile); 
                         model.addAttribute("Successfull", "Welcome : " + loggedUser.getUsername());
                         return "Student";
 
                     case "RECRUITER":
+                    	
+                    	RecruiterEntities  recruiterProfile  = recruiterService.getRecruiterByEmail(loggedUser.getEmail());
                         model.addAttribute("recruiter", loggedUser);
+                        model.addAttribute("recruiter1", recruiterProfile);
                         model.addAttribute("Successfull", "Welcome :" + loggedUser.getUsername());
                         return "Recruiter";
 
                     case "ADMIN":
                         model.addAttribute("admin", loggedUser);
                         model.addAttribute("Successfull", "Welcome : " + loggedUser.getUsername());
+                        model.addAttribute("totalUsers", usersService.getTotalUsers());
+                        model.addAttribute("totalStudents", usersService.getTotalStudents());
+                        model.addAttribute("totalRecruiters", usersService.getTotalRecruiters());
+//                        model.addAttribute("totalJobs", jobRepository.count());
                         return "Admin";
 
                     default:

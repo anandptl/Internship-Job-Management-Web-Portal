@@ -1,10 +1,12 @@
 package an.sp.main.entities;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 import jakarta.validation.constraints.Email;
@@ -23,7 +25,7 @@ public class Users {
     private String role;
 
     @NotBlank
-    @Column(unique = true, nullable = false)
+    @Column(nullable = false)
     private String username;
 
     @Column(unique = true, nullable = false)
@@ -34,6 +36,13 @@ public class Users {
 	@NotBlank
     @Column(nullable = false)
     private String password;
+	
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    private StudentEntities studentProfile;
+    
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    private RecruiterEntities recruiterProfile;
+	
 
     // Getters and Setters
     public int getId() {
@@ -70,4 +79,20 @@ public class Users {
     public void setPassword(String password) {
         this.password = password;
     }
+    
+    public StudentEntities getStudentProfile() {
+        return studentProfile;
+    }
+    public void setStudentProfile(StudentEntities studentProfile) {
+        this.studentProfile = studentProfile;
+    }
+    
+	public RecruiterEntities getRecruiterProfile() {
+		return recruiterProfile;
+	}
+	public void setRecruiterProfile(RecruiterEntities recruiterProfile) {
+		this.recruiterProfile = recruiterProfile;
+	}
+    
+    
 }

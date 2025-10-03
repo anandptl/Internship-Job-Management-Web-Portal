@@ -137,7 +137,7 @@ body {
 }
 
 .card i {
-  font-size: 40px;
+  font-size: 28px;
   color: #4481eb;
   margin-bottom: 10px;
 }
@@ -150,7 +150,7 @@ body {
 .card p {
   font-size: 22px;
   font-weight: bold;
-  color: #333;
+  color: #155724;
 }
 
 /* === Table === */

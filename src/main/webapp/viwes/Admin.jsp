@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/css/admin.css">
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
 <body>
@@ -46,32 +47,53 @@
                 <a href="/logout" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
             </div>
         </div>
-
         <!-- Main Content -->
         <main class="main-content">
+		<section id="profile" class="content-section active">
+			<script>
+			    <c:if test="${not empty Successfull}">
+			        Swal.fire({
+			          icon: 'success',
+			          title: 'Success',
+			          text: '${Successfull}',
+			          timer: 3000,
+			          timerProgressBar: true,
+			          confirmButtonColor: '#3085d6'
+			        });
+			    </c:if>
+			    <c:if test="${not empty Error}">
+			        Swal.fire({
+			          icon: 'error',
+			          title: 'Error',
+			          text: '${Error}',
+			          timer: 3000,
+			          timerProgressBar: true,
+			          confirmButtonColor: '#d33'
+			        });
+			    </c:if>
+			</script>
             <!-- Stats Cards -->
-            <section class="stats-cards">
-                <div class="card">
-                    <i class="fas fa-user-graduate"></i>
-                    <h3>Total Users</h3>
-                    <p>1,250</p>
-                </div>
-                <div class="card">
-                    <i class="fas fa-user-tie"></i>
-                    <h3>Total Recruiters</h3>
-                    <p>320</p>
-                </div>
-                <div class="card">
-                    <i class="fas fa-briefcase"></i>
-                    <h3>Total Jobs</h3>
-                    <p>540</p>
-                </div>
-                <div class="card">
-                    <i class="fas fa-chart-line"></i>
-                    <h3>Reports</h3>
-                    <p>12</p>
-                </div>
-            </section>
+			<section class="stats-cards">
+			    <div class="card">
+					<i class="fas fa-users"></i> 
+			        <h3>Total Users</h3>
+			        <p> ${totalUsers}</p>
+			    </div>
+			    <div class="card">
+					<i class="fas fa-user-graduate"></i>
+			        <h3>Students</h3>
+			        <p> ${totalStudents}</p>
+			    </div>
+			    <div class="card">
+					<i class="fas fa-user-tie"></i>
+			        <h3>Recruiters</h3>
+			        <p> ${totalRecruiters}</p>
+			    </div>
+			    <div class="card">
+			        <h3>Total Jobs</h3>
+			        <!-- <p th:text="${totalJobs}"></p> -->
+			    </div>
+			</section>
 
             <!-- Table Section -->
             <section class="table-section content-section">
@@ -117,6 +139,7 @@
                     </table>
                 </div>
             </section>
+			</section>
         </main>
     </div>
 </body>

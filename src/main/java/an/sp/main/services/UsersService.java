@@ -49,5 +49,23 @@ public class UsersService {
 
 	    return null;
 	}
+	
+	public Users getUserByEmail(String email) {
+        return usersRepository.findByEmail(email);
+    }
+	
+	
+//	Count number of user
+	public long getTotalUsers() {
+        return usersRepository.count();
+    }
 
+    public long getTotalStudents() {
+        return usersRepository.countByRole("STUDENT");
+    }
+
+    public long getTotalRecruiters() {
+        return usersRepository.countByRole("RECRUITER");
+    }
+	
 }

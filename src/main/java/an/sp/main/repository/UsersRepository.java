@@ -10,4 +10,8 @@ public interface UsersRepository extends JpaRepository<Users, Integer>
 {
 	Users findByEmail(String email);
 //	Users findbyRole(String role);
+	
+	long count();
+	
+	long countByRole(String Role);
 }
